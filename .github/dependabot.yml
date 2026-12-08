@@ -8,12 +8,24 @@ updates:
       github-actions:
         patterns:
           - "*"
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
     groups:
       python:
+        patterns:
+          - "*"
+      # Groups apply only to version updates unless `applies-to` says otherwise, so without this
+      # entry every advisory arrived as its own single-package PR. CI's pip-audit job fails while
+      # any advisory is open, so those PRs could never pass one at a time; grouped, they land as
+      # one PR that clears the scan.
+      python-security:
+        applies-to: security-updates
         patterns:
           - "*"
     ignore:
