@@ -57,8 +57,25 @@ jobs:
       - name: Security lint (bandit)
         run: uv run bandit -q -r src/idc_api
 
-      - name: Dependency vulnerability scan (pip-audit)
-        run: uv run pip-audit
-
       - name: Test (pytest)
         run: uv run pytest tests -q
+
+  # Kept out of the `test` job so a newly published advisory in a dependency does not hide the
+  # test result: with the scan ahead of pytest, every PR (dependency bumps included) stopped
+  # before the tests ran whenever any advisory was open. Each check now reports on its own.
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install (locked deps + dev extras)
+        run: uv sync --locked --extra dev --python 3.12
+
+      - name: Dependency vulnerability scan (pip-audit)
+        run: uv run pip-audit
