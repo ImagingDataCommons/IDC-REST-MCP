@@ -17,7 +17,13 @@ dependencies = [
     # here and stops a routine `uv lock --upgrade` from silently moving it. Bump this pin (then
     # `uv lock`) to move IDC versions — see dev/deployment.md § Updating for a new IDC release.
     "idc-index==0.13.7",
-    "duckdb>=1.5.5",
+    # Capped below 2.0: idc-index (0.13.6+) now allows duckdb<3, so without this cap an install
+    # that does not use uv.lock (the documented `uv pip install -e ".[dev]"`) can pick up DuckDB
+    # 2.x. The backend's read-only + hardening config for untrusted SQL must be re-checked
+    # against the new major first, so moving to 2.x is a deliberate PR, not a dependency bump.
+    # As with mcp below, the matching ignore in .github/dependabot.yml keeps 2.x out of the
+    # weekly group; change both together.
+    "duckdb>=1.5.5,<2",
     "pyarrow>=25.0.0",
     # Shared models / settings
     "pydantic>=2.7",
