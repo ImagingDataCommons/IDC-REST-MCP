@@ -31,8 +31,11 @@ Refactors, CI, and formatting land in the git history, not here.
     (`Not Applicable`, `Physical Phantom`) and `updated` dates. In `sources`, the `catch`
     citation adds three authors (Wilm, Aubreville, Bridge), every analysis-result source now
     carries `provenance` (92 had none in 25.0.5), and a duplicated "TCIA" is dropped from 4
-    source titles. No source DOI changes,
-    so `get_citations` / `GET /v3/citations` return the same citations as before.
+    source titles. No source DOI changes, so `get_citations` / `GET /v3/citations` return the
+    same citations as before.
+  - Provenance is updated in `analysis_results_index` as well: 16 of the 26 analysis results
+    change `provenance`, either `dicom_conversion_by` (`NOT_DOCUMENTED` → `NOT_APPLICABLE`) or a
+    corrected `source_data_provider`.
 
   `GET /v3/version` and `get_idc_version` report `idc_index_data_version` `25.1.1`. Table and
   column schemas are unchanged.
