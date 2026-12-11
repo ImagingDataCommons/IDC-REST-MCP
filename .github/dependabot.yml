@@ -36,3 +36,8 @@ updates:
       # deliberate PR, not a dependency bump. Drop this entry when that migration lands.
       - dependency-name: "mcp"
         update-types: ["version-update:semver-major"]
+      # Same for the `duckdb<2` cap: DuckDB 2.x needs the SQL sandbox (read-only connection,
+      # hardening config, lock_configuration) re-verified, so it lands as a deliberate PR.
+      # Drop this entry when that upgrade lands.
+      - dependency-name: "duckdb"
+        update-types: ["version-update:semver-major"]

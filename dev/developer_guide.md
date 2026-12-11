@@ -170,9 +170,10 @@ Run `uv run --directory . pytest tests -q` and you're done.
 
 Bundled tables (`schema.BUNDLED_TABLES`) ship as Parquet inside `idc-index-data`. The
 specialized indices (`schema.SPECIALIZED_TABLES`: ct/mr/pt, seg/ann, sm, clinical, …) are
-*fetched* from idc-index releases at build time and built into the DuckDB file:
-`build_database_file` downloads each via `idc-index`'s `fetch_index` and `CREATE TABLE`s it,
-gated by `IDC_API_INCLUDE_INDICES` (default `all`). Schema discovery (`list_tables` /
+*fetched* at build time and built into the DuckDB file: `build_database_file` downloads each
+via `idc_index_data.fetch_index` (MD5-verified against the bucket) and `CREATE TABLE`s it,
+gated by `IDC_API_INCLUDE_INDICES` (default `all`). Only the per-collection clinical data tables
+(pulled in with `clinical_index`) still come through `idc-index`'s `IDCClient`. Schema discovery (`list_tables` /
 `get_table_schema`) and `run_sql` pick them up automatically — `backend.list_tables()` reads the
 actual DuckDB catalog, so the listing reflects exactly what a given build included.
 

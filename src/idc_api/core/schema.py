@@ -6,8 +6,8 @@ curated set of attributes usable as cohort filters.
 
 Two kinds of tables: BUNDLED ones ship as Parquet *inside the installed* ``idc-index-data``
 package, so they need no downloads beyond installing it; SPECIALIZED ones (ct/mr/pt, seg/ann,
-sm, clinical, …) are not in the package and are *fetched* from idc-index releases at build time
-(see ``IDC_API_INCLUDE_INDICES`` and ``duckdb_backend.build_database_file``). Schemas for both
+sm, clinical, …) are not in the package and are *fetched* (``idc_index_data.fetch_index``) at
+build time (see ``IDC_API_INCLUDE_INDICES`` and ``duckdb_backend.build_database_file``). Schemas for both
 are bundled, so schema discovery works for a specialized table even before its data is fetched.
 
 Including ``clinical_index`` additionally registers the per-collection clinical *data* tables
@@ -29,7 +29,7 @@ import idc_index_data
 # (e.g. ``SELECT ... FROM index``), so SQL written for idc-index is portable here.
 #
 # BUNDLED tables ship as Parquet inside ``idc-index-data`` (no network). SPECIALIZED tables
-# are published as release assets and *fetched* (via idc-index) at build time — their schemas
+# are published to the idc-index-data bucket and *fetched* (``idc_index_data.fetch_index``) at build time — their schemas
 # ARE bundled, so schema discovery works without fetching; only the data needs downloading.
 BUNDLED_TABLES: dict[str, str] = {
     "index": "idc_index",
