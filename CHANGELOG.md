@@ -29,8 +29,9 @@ Refactors, CI, and formatting land in the git history, not here.
     `contrast_index` and `volume_geometry_index` follow the same corrections.
   - `collections_index` corrects `cancer_types` / `species` for the phantom collections
     (`Not Applicable`, `Physical Phantom`) and `updated` dates. In `sources`, the `catch`
-    citation adds three authors (Wilm, Aubreville, Bridge), `provenance` is corrected for 56
-    collections, and a duplicated "TCIA" is dropped from 4 source titles. No source DOI changes,
+    citation adds three authors (Wilm, Aubreville, Bridge), every analysis-result source now
+    carries `provenance` (92 had none in 25.0.5), and a duplicated "TCIA" is dropped from 4
+    source titles. No source DOI changes,
     so `get_citations` / `GET /v3/citations` return the same citations as before.
 
   `GET /v3/version` and `get_idc_version` report `idc_index_data_version` `25.1.1`. Table and
