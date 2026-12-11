@@ -139,8 +139,9 @@ run_sql(sql) → QueryService.run_sql → backend.run_user_sql(sql)
    exposed as `index`, matching idc-index/IDC docs) plus the requested `schema.SPECIALIZED_TABLES`
    (seg/ann/sm/ct/mr/pt, clinical, …), which are fetched (MD5-verified, via
    `idc_index_data.fetch_index`) at build time by `_fetch_specialized_parquets()` — gated by `IDC_API_INCLUDE_INDICES` (default `all`).
-   `_ensure_database()` caches the file in the temp dir keyed by the `idc-index-data` version
-   *and* the included-index set (atomic publish via `os.replace`), or uses a prebuilt file when
+   `_ensure_database()` caches the file in the temp dir keyed by the `idc-index-data` version,
+   the included-index set *and* the DuckDB version (a file written by a newer DuckDB can't be
+   opened by an older one) (atomic publish via `os.replace`), or uses a prebuilt file when
    `IDC_API_DUCKDB_PATH` is set (the Docker image bakes one with all indices). `list_tables()`
    reads the actual DuckDB catalog, so it reflects exactly what a given build contains.
 2. **Reopen read-only + hardened.** The serving connection is opened

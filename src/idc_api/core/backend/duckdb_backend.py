@@ -42,8 +42,8 @@ _LEADING_KEYWORD_RE = re.compile(r"^(select|with)\b", re.IGNORECASE)
 # index-focused while ``run_sql`` can still reach ``clinical.<table>``.
 CLINICAL_SCHEMA = schema.CLINICAL_SCHEMA
 
-# Bumped when the *shape* of the built DuckDB file changes in a way the data-version + include
-# token don't capture (e.g. adding the clinical schema). Folded into the cache filename so a
+# Bumped when the *shape* of the built DuckDB file changes in a way the data-version, include
+# token and DuckDB version don't capture (e.g. adding the clinical schema). Folded into the cache filename so a
 # stale file built by older code is not reused. Bump on any such structural change.
 _BUILD_REVISION = 2
 
@@ -231,16 +231,18 @@ class DuckDBBackend(QueryBackend):
     def _ensure_database(self) -> str:
         """Return a path to a DuckDB file containing the bundled tables (plus any requested
         specialized indices), building it if necessary. Pinned to the installed
-        ``idc-index-data`` version, and keyed by which specialized indices are included so
-        different ``IDC_API_INCLUDE_INDICES`` settings don't collide on one cache file."""
+        ``idc-index-data`` version, keyed by which specialized indices are included so
+        different ``IDC_API_INCLUDE_INDICES`` settings don't collide on one cache file, and
+        keyed by the installed DuckDB version: a file written by a newer DuckDB can't be
+        opened by an older one, so two environments sharing a temp dir must not share a file."""
         if self._settings.duckdb_path:
             return self._settings.duckdb_path
 
         included = schema.resolve_include(self._settings.include_indices)
         token = schema.include_token(included)
-        cache = (
-            Path(tempfile.gettempdir())
-            / f"idc_api_v3_{idc_index_data.__version__}_{token}_r{_BUILD_REVISION}.duckdb"
+        cache = Path(tempfile.gettempdir()) / (
+            f"idc_api_v3_{idc_index_data.__version__}_{token}"
+            f"_duckdb{duckdb.__version__}_r{_BUILD_REVISION}.duckdb"
         )
         if cache.exists():
             return str(cache)
