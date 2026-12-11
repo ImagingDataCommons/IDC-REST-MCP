@@ -31,6 +31,28 @@ def test_include_token_is_stable():
     assert schema.include_token(["seg_index"]).startswith("sub-")
 
 
+def test_fetch_failure_names_the_index_and_cause(monkeypatch):
+    """A failed specialized-index download (network, HTTP status, MD5 mismatch) must stop the
+    build with an error that names the index and keeps the cause — not build a database that
+    silently lacks the table."""
+    import idc_index_data
+
+    from idc_api.core.backend import duckdb_backend
+
+    def boom(name, data_dir=None):
+        raise idc_index_data.IndexVerificationError("MD5 mismatch")
+
+    monkeypatch.setattr(idc_index_data, "fetch_index", boom)
+    with pytest.raises(RuntimeError, match=r"'seg_index'.*IDC_API_INCLUDE_INDICES=none.*MD5"):
+        duckdb_backend._fetch_specialized_parquets(["seg_index"])
+
+
+def test_fetch_nothing_needs_no_network():
+    from idc_api.core.backend import duckdb_backend
+
+    assert duckdb_backend._fetch_specialized_parquets([]) == ({}, None)
+
+
 # --- integration: built into the DB, described, and joinable ------------------------------
 # These use the shared `ctx` (built with IDC_API_INCLUDE_INDICES=all by default). They skip
 # gracefully if a given index wasn't included, so a subset/offline build stays green.

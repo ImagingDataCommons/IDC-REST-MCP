@@ -84,51 +84,64 @@ def _jsonify(value: Any) -> Any:
 
 
 def _fetch_specialized_parquets(names: list[str]) -> tuple[dict[str, str], str | None]:
-    """Download (via idc-index) the Parquet for each specialized table, returning
+    """Download the Parquet for each specialized table, returning
     ``({table_name: local_parquet_path}, clinical_dir)``. Requires network; raises a clear
     error on failure.
 
-    ``clinical_dir`` is the local directory of per-collection clinical data tables that
-    idc-index downloads as a side effect of ``fetch_index('clinical_index')`` (or ``None`` if
-    ``clinical_index`` was not requested). It is registered separately as the ``clinical``
+    Each index comes from ``idc_index_data.fetch_index``, which downloads it once into a
+    per-version data directory (the same one idc-index uses) and checks it against the MD5 the
+    bucket reports, so a truncated or corrupt file never reaches the build.
+
+    ``clinical_dir`` is the local directory of per-collection clinical data tables (or ``None``
+    if ``clinical_index`` was not requested). It is registered separately as the ``clinical``
     schema by ``_register_clinical_tables``.
-
-    idc-index is imported lazily and a single client is reused for all fetches (instantiating
-    it loads the main index once), so the serving path never pays for the heavier client.
     """
-    if not names:
-        return {}, None
-    try:
-        from idc_index import IDCClient
-    except Exception as exc:  # pragma: no cover - idc-index is a hard dependency
-        raise RuntimeError("idc-index is required to fetch specialized indices.") from exc
-
-    client = IDCClient()
     paths: dict[str, str] = {}
     for name in names:
         try:
-            client.fetch_index(name)
+            fp = idc_index_data.fetch_index(name)
         except Exception as exc:
             raise RuntimeError(
                 f"Failed to fetch specialized index {name!r} (network is required at build "
                 f"time). To build offline with bundled tables only, set "
                 f"IDC_API_INCLUDE_INDICES=none. Cause: {exc}"
             ) from exc
-        fp = client.indices_overview.get(name, {}).get("file_path")
-        if not fp or not Path(fp).exists():
+        if not Path(fp).is_file():
             raise RuntimeError(
                 f"Specialized index {name!r} did not resolve to a local Parquet file after "
                 f"fetch; cannot include it."
             )
-        paths[name] = fp
-    # fetch_index('clinical_index') also downloads the per-collection clinical data tables into
-    # client.clinical_data_dir; surface it so build_database_file can register them.
-    clinical_dir = None
-    if "clinical_index" in names:
-        cd = getattr(client, "clinical_data_dir", None)
-        if cd and Path(cd).is_dir():
-            clinical_dir = str(cd)
+        paths[name] = str(fp)
+    clinical_dir = _fetch_clinical_data_dir() if "clinical_index" in names else None
     return paths, clinical_dir
+
+
+def _fetch_clinical_data_dir() -> str | None:
+    """Download the per-collection clinical data tables and return their local directory, or
+    ``None`` if idc-index did not produce one.
+
+    These tables are not an idc-index-data index: idc-index syncs them from IDC's open metadata
+    bucket as a side effect of ``IDCClient.fetch_index('clinical_index')``. That is the only
+    build step needing ``IDCClient``, so it is imported lazily and only built here (instantiating
+    it loads the main index into pandas). ``clinical_index.parquet`` itself is already on disk
+    from ``idc_index_data.fetch_index``, in the directory idc-index reads, so it is not
+    downloaded twice.
+    """
+    try:
+        from idc_index import IDCClient
+    except Exception as exc:  # pragma: no cover - idc-index is a hard dependency
+        raise RuntimeError("idc-index is required to fetch the clinical data tables.") from exc
+    client = IDCClient()
+    try:
+        client.fetch_index("clinical_index")
+    except Exception as exc:
+        raise RuntimeError(
+            f"Failed to fetch the clinical data tables (network is required at build time). "
+            f"To build without them, leave clinical_index out of IDC_API_INCLUDE_INDICES. "
+            f"Cause: {exc}"
+        ) from exc
+    cd = getattr(client, "clinical_data_dir", None)
+    return str(cd) if cd and Path(cd).is_dir() else None
 
 
 def build_database_file(path: str, specialized: list[str] | None = None) -> None:
