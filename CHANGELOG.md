@@ -13,6 +13,12 @@ Refactors, CI, and formatting land in the git history, not here.
 
 ## [Unreleased]
 
+## [3.0.0b8] — 2026-12-11
+
+Beta iteration: picks up `idc-index-data` 25.1.1, which rebuilds the IDC v25 index tables from
+corrected source metadata, so counts, licences and some series metadata change (see below). Still
+IDC v25, with no REST or MCP contract changes.
+
 ### Changed
 
 - **`idc-index` 0.13.7 / `idc-index-data` 25.1.1** (still IDC v25): the index tables are rebuilt
@@ -22,11 +28,15 @@ Refactors, CI, and formatting land in the git history, not here.
     are not in `prior_versions_index`, so `get_release_changes` does not list them as removed.
   - `phantom_fda` series (4,433) are licensed CC BY 4.0, not CC BY-NC 3.0, which changes
     `licenses` / `get_licenses` for any cohort that includes them.
-  - About 2,500 series carry corrected `index` metadata, most in `cbis_ddsm` (`SeriesDescription`,
-    `StudyDate`, `PatientID`). Others get normalized `BodyPartExamined` values (`BREAST`,
-    `LOWERLIMB`, `PELVIS`), mostly in `cbis_ddsm`, `qin_sarcoma` and `eay131`, and corrected
-    `SOPClassUID`, mostly in `b_mode_and_ceus_liver`. `ct_index`, `mr_index`, `pt_index`,
-    `contrast_index` and `volume_geometry_index` follow the same corrections.
+  - `BodyPartExamined` is normalized (`BREAST`, `LOWERLIMB`, `PELVIS`), mostly in `cbis_ddsm`,
+    `qin_sarcoma` and `eay131`, and `SOPClassUID` is corrected, mostly in
+    `b_mode_and_ceus_liver`. `ct_index`, `mr_index`, `pt_index`, `contrast_index` and
+    `volume_geometry_index` follow the same corrections.
+  - In `cbis_ddsm`, 1,745 two-instance ROI series report a different `SeriesDescription`
+    (`ROI mask images` ↔ `cropped images`), `StudyDate` or `PatientID` than before. Each of these
+    series holds a mask and a cropped image whose DICOM headers disagree on those attributes, and
+    the index reports one instance's value. The new value is not more correct than the old one, so
+    don't use `SeriesDescription` to tell masks from crops in this collection.
   - `collections_index` corrects `cancer_types` / `species` for the phantom collections
     (`Not Applicable`, `Physical Phantom`) and `updated` dates. In `sources`, the `catch`
     citation adds three authors (Wilm, Aubreville, Bridge), every analysis-result source now
@@ -39,6 +49,10 @@ Refactors, CI, and formatting land in the git history, not here.
 
   `GET /v3/version` and `get_idc_version` report `idc_index_data_version` `25.1.1`. Table and
   column schemas are unchanged.
+- The MCP server instructions, the `idc://guide` resource and the `get_cohort_urls` description
+  now say that downloading from IDC buckets is free (no egress fees), and that checking a cohort's
+  size first is about transfer time and disk space, not cost. Agents had read "warn before any
+  download" as a cost warning.
 
 ## [3.0.0b7] — 2026-10-19
 
@@ -240,7 +254,8 @@ served by a different backend and v3 lives only under `/v3/*`.
   (NCI security policy). Max-age is configurable via `IDC_API_HSTS_MAX_AGE` — default one year;
   dev/test deploys use 3600.
 
-[Unreleased]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b7...HEAD
+[Unreleased]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b8...HEAD
+[3.0.0b8]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b7...v3.0.0b8
 [3.0.0b7]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b6...v3.0.0b7
 [3.0.0b6]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b5...v3.0.0b6
 [3.0.0b5]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b4...v3.0.0b5

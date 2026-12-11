@@ -515,7 +515,7 @@ wheels = [
 
 [[package]]
 name = "idc-api"
-version = "3.0.0b7"
+version = "3.0.0b8"
 source = { editable = "." }
 dependencies = [
     { name = "duckdb" },
