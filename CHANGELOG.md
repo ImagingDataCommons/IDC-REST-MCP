@@ -13,6 +13,10 @@ Refactors, CI, and formatting land in the git history, not here.
 
 ## [Unreleased]
 
+## [3.0.0b9] — 2026-12-17
+
+Beta iteration: serves the IDC **v26** data release. No REST or MCP contract changes.
+
 ### Changed
 
 - **Serving IDC v26** (`idc-index` 0.14.0 / `idc-index-data` 26.0.0, previously v25): 182
@@ -263,7 +267,8 @@ served by a different backend and v3 lives only under `/v3/*`.
   (NCI security policy). Max-age is configurable via `IDC_API_HSTS_MAX_AGE` — default one year;
   dev/test deploys use 3600.
 
-[Unreleased]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b8...HEAD
+[Unreleased]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b9...HEAD
+[3.0.0b9]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b8...v3.0.0b9
 [3.0.0b8]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b7...v3.0.0b8
 [3.0.0b7]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b6...v3.0.0b7
 [3.0.0b6]: https://github.com/ImagingDataCommons/IDC-REST-MCP/compare/v3.0.0b5...v3.0.0b6
