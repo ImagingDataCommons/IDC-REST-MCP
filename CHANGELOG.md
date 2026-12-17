@@ -13,6 +13,15 @@ Refactors, CI, and formatting land in the git history, not here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Serving IDC v26** (`idc-index` 0.14.0 / `idc-index-data` 26.0.0, previously v25): 182
+  collections, 28 analysis results, 1,116,808 series, 102.5 TB. New are the collections
+  `alchemist_alch`, `ccg_cupp` and `exact` and the analysis results `cptac_cmb_ct_seg` and
+  `vhp_wholebody_volumes`; the 429 `breast_diagnosis` series dropped in 25.1.1 return as new
+  series. `GET /v3/version` and `get_idc_version` report `v26`, and `get_release_changes` defaults
+  to v26. Table and column schemas are unchanged.
+
 ## [3.0.0b8] — 2026-12-11
 
 Beta iteration: picks up `idc-index-data` 25.1.1, which rebuilds the IDC v25 index tables from

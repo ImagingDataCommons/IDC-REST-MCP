@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -544,7 +544,7 @@ requires-dist = [
     { name = "duckdb", specifier = ">=1.5.5,<2" },
     { name = "fastapi", specifier = ">=0.141.1" },
     { name = "httpx", marker = "extra == 'dev'", specifier = ">=0.27" },
-    { name = "idc-index", specifier = "==0.13.7" },
+    { name = "idc-index", specifier = "==0.14.0" },
     { name = "mcp", specifier = ">=1.29.0,<2" },
     { name = "pip-audit", marker = "extra == 'dev'", specifier = ">=2.7" },
     { name = "pyarrow", specifier = ">=25.0.0" },
@@ -559,7 +559,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "idc-index"
-version = "0.13.7"
+version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -574,18 +574,18 @@ dependencies = [
     { name = "s5cmd" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/66/5a/16bc1be154a882d00970d2472a850a88353c016a60e87242a62ac0d94632/idc_index-0.13.7.tar.gz", hash = "sha256:204bedb1078b71575c40cd7d6ad8d5a65b3acf5f022d53da4609f281773d8a2a", size = 68443, upload-time = "2026-12-11T15:20:42.492Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/39/f457614510788c2ef41526bcc2c6823f75d5c1946439af563ea9c50d0c9a/idc_index-0.14.0.tar.gz", hash = "sha256:4ae0230206a8b9e5de1972a6fc20a6ee2e093ba01997b27a4995baf715522017", size = 68771, upload-time = "2026-12-17T17:35:56.227Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/56/b5ee72c01f21a7c8f1e77f8c7d227e5f042c7a72d57b901445cc8cbb5f8f/idc_index-0.13.7-py3-none-any.whl", hash = "sha256:44461469add1d4cd9edfdb7260b280240c294adf99d27753603a28ae8fb73333", size = 31940, upload-time = "2026-12-11T15:20:41.261Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/88/27c1154cf90cd55dabccfc928a9ca7f8392c4959bee3437624188b65298c/idc_index-0.14.0-py3-none-any.whl", hash = "sha256:15918ae5eb8686d3b16fc0d597abdb435ff6bd374dbb72398c62c18c473ce77c", size = 31939, upload-time = "2026-12-17T17:35:55.119Z" },
 ]
 
 [[package]]
 name = "idc-index-data"
-version = "25.1.1"
+version = "26.0.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f2/47/b8ff80a78df5c09096a4f7297c32dfed083defc955db63111153493b1d7f/idc_index_data-25.1.1.tar.gz", hash = "sha256:a9f78d2a84c884696ccfe002cdf407b8d068eeafc3a5f762923927784e4fbf69", size = 79238284, upload-time = "2026-12-11T14:39:00.998Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4d/0a/13a4f96b14b4b2464329c13ac6e51906c0434d98e50e16e5f04cfa0dd839/idc_index_data-26.0.0.tar.gz", hash = "sha256:94ade76e6395f8a4453160c067a4aa879139302f6204ab97101712a4d4d7bf9b", size = 83740122, upload-time = "2026-12-17T16:33:15.361Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9e/28/eac9a272661e1b93cb520d59045d7c1c3fcf8e1ca1796717c795400243b2/idc_index_data-25.1.1-py3-none-any.whl", hash = "sha256:711caba9fa1697310e0912ee5982932f13e070ebe71422c066631c73af26e596", size = 79188760, upload-time = "2026-12-11T14:38:56.807Z" },
+    { url = "https://files.pythonhosted.org/packages/87/c0/3497737ffba903abd2759ff9c10bf384f684eb571084e12ea8231f81d6d2/idc_index_data-26.0.0-py3-none-any.whl", hash = "sha256:f568ec171cd3a07fdaa4c86a74f2e6c0250810399e9f16b83b41e3b36e2cffde", size = 83690469, upload-time = "2026-12-17T16:33:11.664Z" },
 ]
 
 [[package]]
