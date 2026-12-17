@@ -247,7 +247,7 @@ def _filters(
 @mcp.tool()
 @guard
 def get_idc_version() -> dict:
-    """Return the IDC data release served (e.g. 'v25') and pinned idc-index version, plus this
+    """Return the IDC data release served (e.g. 'v26') and pinned idc-index version, plus this
     server's own software version (`api_version`, and `build` if the deploy stamped one). Call
     this to confirm which IDC version your answers are based on — and which build of the server
     produced them. The server serves one release but is NOT limited to it: every series records

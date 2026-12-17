@@ -37,7 +37,7 @@ field.)
 
 An analysis result's series carry the `collection_id` of the images they analyze, so a
 `collection_id` filter returns the collection's original images *and* any analysis results on
-them — in NLST, about two thirds of the series are analysis results (IDC v25). Original data has no
+them — in NLST, about two thirds of the series are analysis results (IDC v26). Original data has no
 `analysis_result_id` (it is NULL), so set the cohort filter's `analysis_results` to `exclude` for
 original data only, or `only` for analysis results only.
 
@@ -293,7 +293,7 @@ uv run idc-api          # http://127.0.0.1:8000  — Swagger UI at /v3/docs
 
 | Method & path | Purpose |
 |---|---|
-| `GET /v3/version` | IDC data release served (e.g. `v25`) + pinned index version, **and** this server's own software version (`api_version`, plus `build` if the deploy stamped one) |
+| `GET /v3/version` | IDC data release served (e.g. `v26`) + pinned index version, **and** this server's own software version (`api_version`, plus `build` if the deploy stamped one) |
 | `GET /v3/releases/changes?version=` | What changed in an IDC release vs. the previous one: series added / revised / removed, new / updated / removed collections, analysis results (default: the served release) |
 | `GET /v3/stats` | Headline totals (collections, patients, studies, series, size_TB) |
 | `GET /v3/collections` | List collections (datasets) |
